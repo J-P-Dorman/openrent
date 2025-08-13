@@ -1,0 +1,337 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('https://staticcdn.openrent.co.uk/Content/Lib/fonts/dmsans-variablefont-v202504.woff2?7https_www.openrent.co.uk') format('woff2'),
+  url('https://staticcdn.openrent.co.uk/Content/Lib/fonts/dmsans-variablefont.woff?7https_www.openrent.co.uk') format('woff');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  color: #212121;
+  font-family: DM Sans;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.text-faded {
+  color: #616161;
+}
+
+.btn-primary {
+  background: #1a7cde;
+  transition: background-color 0.1s;
+
+  &:hover {
+    background: #0c69c7;
+  }
+}
+
+.btn-success {
+  background: #4CAF50;
+  transition: background-color 0.1s;
+
+  &:hover {
+    background: #388E3C;
+  }
+}
+
+header {
+  width: 100%;
+  height: 60px;
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &:before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: #ffffff;
+    -webkit-box-shadow: 0px 2px 4px 2px rgba(0, 0, 0, 0.25);
+    box-shadow: 0px 2px 4px 2px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+
+
+  #header-left {
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    margin-left: 32px;
+
+    img {
+      height: 70%;
+    }
+  }
+
+  #header-right {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    margin-right: 25px;
+
+    .header-section {
+      margin: 0 8px;
+    }
+  }
+  
+  // Solid state
+  &.solid {
+    #header-left {
+      opacity: 1;
+    }
+
+    &:before {
+      opacity: 1;
+    }
+  }
+}
+
+#hero {
+  height: 550px;
+  width: 100%;
+  position: relative;
+
+  #hero-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+
+    #logo-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 470px;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+
+      #logo-background-main {
+        background: #ffffff;
+        height: 100%;
+        width: calc(100% - 110px);
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #logo-background-triangle {
+        background: #ffffff;
+        height: 10000px;
+        width: 10000px;
+        position: absolute;
+        top: -5000px;
+        right: 60px;
+        // clip-path: polygon(0 0, 0% 100%, 100% 0); clip path doesn't work with the box shadow
+        -webkit-box-shadow: 2px 0px 4px 2px rgba(0, 0, 0, 0.25);
+        box-shadow: 2px 0px 4px 2px rgba(0, 0, 0, 0.25);
+        transform: rotate(8deg);
+      }
+    }
+
+    #logo-wrapper {
+      position: absolute;
+      z-index: 2;
+      top: -18%;
+      left: -9%;
+      width: 1250px;
+      height: 100%;
+
+      // Quick hack so I don't have to get into heavy svg editing
+      #logo-size-fix {
+        width: 100%;
+        height: 95%;
+        position: relative;
+        overflow: hidden;
+
+        #logo-house {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 35%;
+        }
+
+        #logo-arrows {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 35%;
+          transition: transform 0.4s;
+
+          &.rotate {
+            transform: rotate(181deg);
+          }
+        }
+      }
+    }
+
+    #hero-title-container {
+      position: absolute;
+      z-index: 3;
+      width: 400px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-flow: column nowrap;
+
+      #hero-title-wrapper {
+        width: 80%;
+        position: absolute;
+        bottom: 70px;
+
+        #hero-title {
+          font-size: 1.5rem;
+          color: #616161;
+          margin-bottom: 10px;
+        }
+
+        #hero-subtitle {
+          font-size: 1rem;
+          color: #616161;
+        }
+      }
+    }
+  }
+
+  #hero-right {
+    width: 100%;
+    height: 100%;
+
+    #slideshow-container {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80%;
+      height: 100%;
+
+      #slideshow-track {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+
+        .slide {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          transform: translate(0, -100%);
+          transition: none;
+
+          &.active {
+            transform: translate(0, 0);
+            transition: transform 0.4s;
+          }
+
+          &.prev {
+            transform: translate(0, 100%);
+            transition: transform 0.4s;
+          }
+
+          img {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: auto;
+          }
+        }
+      }
+    }
+
+    #message-box-container {
+      width: calc(100% - 420px);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+
+      #message-box-body {
+        background: #ffffff;
+        padding: 16px 32px;
+        border-radius: 10px;
+        -webkit-box-shadow: 0px 2px 4px 2px rgba(0, 0, 0, 0.25);
+        box-shadow: 0px 2px 4px 2px rgba(0, 0, 0, 0.25);
+
+        #message-box-header {
+          font-size: 1.1rem;
+          padding: 6px;
+        }
+
+        #message-box-buttons {
+          margin: 6px 0;
+          display: flex;
+          justify-content: space-around;
+
+          button {
+            margin: 0 6px;
+            padding: 12px;
+            width: 100%;
+          }
+        }
+
+        #message-box-footer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 6px;
+          font-size: 0.9rem;
+
+          #heart {
+            width: 20px;
+            margin: 0 4px;
+          }
+        }
+      }
+    }
+  }
+}
+
+#further-content {
+  width: 100%;
+  height: 1000px;
+  background: #ffffff;
+  padding: 32px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  border-top: 1px solid #cccc;
+}
